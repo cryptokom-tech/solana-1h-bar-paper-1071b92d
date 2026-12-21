@@ -26,11 +26,17 @@ Every bar, per symbol (FARTCOIN, JITOSOL, POPCAT, RAY, SOL, WETH, WIF):
   cross-multiplication on the raw scaled closes — fully deterministic,
   same bars give the same orders.
 
-## Measurements (offline replay of the grader's fill model)
+## Measurements (kit `grade-local`, the grader itself)
 
-Full dev window (136 bars, Oct 28–Nov 2): **+$759 net PnL, 28 trades,
-4.3% max drawdown**; buy-and-hold −$868, margin +$1,627. At 2x fees the
-edge survives (fee sensitivity checked in grade-local output).
+Full dev window (136 bars, Oct 28–Nov 2): **+$805.37 net PnL, 28 trades,
+6 symbols, win rate 0.875, 3.9% max drawdown**; buy-and-hold −$869.34,
+margin +$1,674.71. 90% interval +$322.92..+$1,302.48; at 2x fees
++$733.58; 0 rejected orders; L1 regrade reproduced byte for byte
+(action_log_sha256 1180ea0b2bc28c5b4acab5c54620bba3c8b44c1f8173e7826e2dbb7da1a726fc,
+result_sha256 2694af3724eb6239bbb1dbe0ec7b0b424235fe87f86666a12435c800789ce985).
+
+Offline replay of the same window predicted +$759 / 28 trades / 4.3% max
+drawdown, so the replay is calibrated to within ~$46.
 
 Robustness on three fresh 72-bar sub-windows of the same data:
 +$657 / 18 trades, +$11 / 9 trades, +$96 / 10 trades — each beating

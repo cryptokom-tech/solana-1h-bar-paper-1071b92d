@@ -16,6 +16,7 @@ when the tape is quiet — so it keeps trading through flat windows.
 - `STRATEGY.md` — the design, measurements, and what was rejected.
 - `vendor/makefun_bars.py` — the kit's Python shim, copied unchanged.
 
-Dev-window result (offline replay of the grader's fill model):
-**+$759 net PnL, 28 trades, 4.3% max drawdown** (buy-and-hold: −$868);
-robust across three 72-bar sub-windows, each beating buy-and-hold.
+Dev-window result (kit `grade-local`, the grader itself):
+**+$805.37 net PnL, 28 trades, 3.9% max drawdown** (buy-and-hold: −$869);
+90% interval +$322.92..+$1,302.48; at 2x fees +$733.58; L1 regrade
+reproduced byte for byte.
